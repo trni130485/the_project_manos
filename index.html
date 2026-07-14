@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#062d63" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Dashboard Mockup</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+
+  background-image: url("backgrounding.png");
+  background-size: 100vw auto;
+  background-position: center top;
+  background-repeat: repeat-y;
+  background-color: #062d63;
+
+  font-family: "Roboto Condensed", Arial, sans-serif;
+  color: white;
+}
+
+   
+
+    body {
+  display: flex;
+  justify-content: center;
+  
+}
+
+   .phone {
+  width: 390px;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: transparent;
+}
+
+.fixed-bg {
+  position: fixed;
+  inset: 0;
+  width: 390px;
+  margin: 0 auto;
+  left: 0;
+  right: 0;
+
+  background-image: url("backgrounding.png");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+.topbar,
+.cards-wrap,
+.dots,
+.personal-number,
+section,
+.footer,
+.floating {
+  position: relative;
+  z-index: 1;
+}
+
+.safe-status-cover {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 390px;
+  height: 44px;
+  height: max(44px, env(safe-area-inset-top));
+
+  background-image: url("backgrounding.png");
+  background-size: 390px auto;
+  background-position: center top;
+  background-repeat: repeat-y;
+  background-color: #062d63;
+
+  z-index: 5000;
+  pointer-events: none;
+}
+
+@supports (padding-top: env(safe-area-inset-top)) {
+  .phone {
+    min-height: 100dvh;
+  }
+}
+
+
+  
+
+
+
+.status-mask {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 390px;
+  height: 105px;
+
+  background-image: url("backgrounding.png");
+  background-size: 390px auto;
+  background-position: center top;
+  background-repeat: repeat-y;
+  background-color: #062d63;
+
+  z-index: 2000;
+  pointer-events: none;
+}
+
+   .topbar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 390px;
+  height: 84px;
+
+  padding: 18px 24px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  z-index: 3000;
+  background: transparent;
+  margin-top: 40px;
+}
+
+      .left-group {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-top: 13px;
+      }
+
+      .right-group {
+        display: flex;
+        align-items: center;
+        margin-top: 3px;
+        
+      }
+
+      .menu img {
+        width: 18px;
+        height: auto;
+        display: block;
+      }
+
+      .brand img {
+        width: 75px;
+        height: auto;
+        display: block;
+      }
+
+    .assistant img {
+      width: 160px;
+      height: auto;
+      display: block;
+    }
+
+    
+
+
+
+    .card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  min-width: 350px;
+  scroll-snap-align: center;
+}
+
+   
+
+    .cards-wrap {
+      margin-top: 115px;
+      overflow-x: auto;
+      display: flex;
+      gap: 16px;
+      padding: 0 16px 0 16px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .cards-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .document-card {
+      min-width: 350px;
+      height: 174px;
+      border-radius: 14px;
+      overflow: hidden;
+      scroll-snap-align: center;
+      background: white;
+      color: #2b2b2b;
+      position: relative;
+      box-shadow: 0 7px 18px rgba(0,0,0,0.14);
+    }
+
+    .document-card .top img {
+      height: 91px; 
+    }
+
+    
+
+    .document-card .bottom {
+      height: 83px;
+      padding: 4px 16px;
+      background: white;
+    }
+
+    .doc-number {
+      font-family: "Roboto Condensed", Arial, sans-serif;
+      font-size: 29px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+    
+    .doc-number-licence {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      margin-bottom: 3px;
+    }
+
+    .doc-date {
+      color: #999;
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    .face {
+      position: absolute;
+      right: 18px;
+      bottom: 20px;
+      width: 103px;
+      height: 103px;
+      border-radius: 10px;
+      background: #f6f6f6;
+      overflow: hidden;
+    }
+
+    .face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .add-card {
+      
+      position: absolute;
+      right: 18px;
+      bottom: 20px;
+      width: 104px;
+      height: 104px;
+      background: white;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .add-card span {
+      width: 58px;
+      height: 58px;
+      background: #10afe5;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 42px;
+      font-weight: 300;
+      line-height: 1;
+    }
+
+    .dots {
+      margin: 21px 0 35px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.45);
+    }
+
+    .dot.active {
+      background: white;
+    }
+
+    .personal-number {
+      margin: 0 24px 15px;
+      height: 60px;
+      border: 1.3px solid rgb(216, 216, 216);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 17px;
+      font-size: 19px;
+      letter-spacing: 0.3px;
+      color: rgb(216, 216, 216);
+    }
+
+    .eye img{
+      width: 21px;
+      height: auto;
+      margin-right: 9px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+      margin-bottom: 15px;
+      font-size: 16px;
+      color: rgb(216, 216, 216);
+    }
+
+    .view {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgb(216, 216, 216);
+      font-size: 15px;
+    }
+
+    .arrow {
+      color: #14b4e9;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .wallet-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 26px;
+      padding: 0 23px 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.32);
+    }
+
+    .wallet-item {
+      text-align: center;
+    }
+
+    .wallet-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      background: white;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #083e78;
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .wallet-icon img {
+      width: 40px;
+      height: auto;
+    }
+
+    .placeholder {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .wallet-label {
+      font-size: 14px;
+      color: rgb(216, 216, 216);
+    }
+
+    .mailbox {
+      padding: 16px 0 22px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .scroll-row {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 0 15px;
+      scrollbar-width: none;
+    }
+
+    .scroll-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .message-card,
+    .service-card {
+      min-width: 156px;
+      height: 110px;
+      border: 1.4px solid rgba(255,255,255,0.9);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.12);
+      padding: 14px 11px;
+      font-size: 15px;
+      line-height: 1.15;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: rgb(216, 216, 216);
+    }
+
+    .date {
+      color: rgba(255,255,255,0.45);
+      font-size: 13px;
+    }
+
+    .services {
+      padding: 17px 0 78px;
+    }
+
+    .service-card {
+      min-width: 156px;
+      height: 110px;
+      font-size: 15px;
+      border-color: rgba(255,255,255,0.15);
+      color: rgb(216, 216, 216);
+    }
+
+    .footer {
+      
+      text-align: center;
+      color: rgba(255,255,255,0.45);
+      font-size: 14px;
+      text-decoration: underline;
+      padding-bottom: 32px;
+    }
+
+    .version {
+      padding: 0 20px 1px;
+      text-decoration: none;
+      padding-bottom: 32px;
+      text-align: center;
+      color: rgba(255,255,255,0.45);
+      font-size: 14px;
+    }
+
+    .floating {
+      position: fixed;
+      right: calc(50% - 180px);
+      bottom: 58px;
+      width: 58px;
+      height: 60px;
+      background: #0bb2e9;
+      color: white;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 48px;
+      font-weight: 200;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+      z-index: 10;
+    }
+
+    @media (max-width: 430px) {
+  .phone {
+    width: 100vw;
+  }
+
+  .fixed-bg {
+    width: 100vw;
+  }
+  .status-mask {
+    width: 100vw;
+    background-size: 100vw auto;
+  }
+
+  .topbar {
+    width: 100vw;
+  }
+}
+
+
+
+
+
+
+    .menu-overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+
+  left: calc(50% - 195px);
+  width: 390px;
+
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 3000;
+}
+
+.menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+
+  left: calc(50% - 195px);
+  width: 315px;
+  max-width: 82%;
+
+  background: #073f7d;
+  z-index: 9000;
+
+  transform: translateX(-100%);
+  transition: transform 0.35s ease;
+
+  padding: 78px 5px 24px;
+  color: white;
+  overflow-y: auto;
+}
+
+.side-menu.active {
+  transform: translateX(0);
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 20px;
+  line-height: 1.2;
+  margin-bottom: 13px;
+  margin-left: 10px;
+}
+
+.profile-row img {
+  width: 55px;
+  height: 55px;
+  border-radius: 13px;
+  object-fit: cover;
+}
+
+.menu-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 13px;
+  margin-left: 10px;
+  margin-right: 20px;
+}
+
+.menu-buttons button {
+  height: 43px;
+  border: none;
+  border-radius: 7px;
+  background: #12aeea;
+  color: white;
+  font-size: 16.5px;
+  font-family: inherit;
+}
+
+.menu-list div {
+  height: 55px;
+  border-top: 1px solid rgba(255,255,255,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 17px;
+  color:rgb(216, 216, 216);
+  margin-right: 20px;
+  margin-left: 10px;
+}
+.slide-link {
+  width: 12px;
+  margin-right: 15px;
+}
+
+.menu-list div:last-child {
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.quick-links {
+  margin-top: 105px;
+  display: grid;
+  gap: 12px;
+}
+
+.quick-links img{
+  width: 22px;
+}
+.quick-links div {
+  height: 49px;
+  border: 1.4px solid white;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 22px;
+  font-size: 16.5px;
+  margin-right: 20px;
+  margin-left: 10px;
+ 
+}
+
+
+
+.emer {
+  height: 49px;
+  width: auto;
+  margin-left: 10px;
+  margin-top: 23px;
+}
+
+.ex {
+  height: 23px;
+  margin-bottom: 12px;
+  margin-left: 39px;
+}
+
+
+
+
+
+
+
+
+.project-overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+
+  left: calc(50% - 195px);
+  width: 390px;
+
+  background: rgba(0, 0, 0, 0.25);
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+
+  z-index: 12000;
+}
+
+.project-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.project-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+
+  left: calc(50% - 195px);
+  width: 390px;
+
+  background: #629dd2;
+
+  transform: translateX(100%);
+  transition: transform 0.35s ease;
+
+  z-index: 13000;
+  overflow: hidden;
+}
+
+.project-panel.active {
+  transform: translateX(0);
+}
+
+.project-panel iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+@media (max-width: 430px) {
+  .project-overlay {
+    left: 0;
+    width: 100vw;
+  }
+
+  .project-panel {
+    left: 0;
+    width: 100vw;
+    top: 0;
+  }
+}
+
+.view-link {
+  text-decoration: none;
+  color: inherit;
+}
+  </style>
+</head>
+
+<body>
+ <div class="status-mask"></div>
+  <div class="safe-status-cover"></div>
+
+
+  <main class="phone">
+    <div class="fixed-bg"></div>
+
+
+
+
+    <header class="topbar">
+      <div class="left-group">
+        <div class="menu" onclick="openSideMenu()">
+          <img src="menu.png" alt="Menu">
+        </div>
+
+        <div class="brand">
+          <img src="gov.gr.png" alt="Logo">
+        </div>
+      </div>
+
+      <div class="right-group">
+          <div class="assistant">
+            <img src="assistant.png" alt="assistant">
+          </div>
+      </div>
+</header>
+
+
+
+
+
+
+    <section class="cards-wrap">
+      <a href="project.html" class="card-link open-project">
+      <div class="document-card">
+        <div class="top">
+          <img src="top.png">
+        </div>
+
+        <div class="bottom">
+          <div class="doc-number">A02576456</div>
+          <div class="doc-date">Ημ. Έκδοσης: 13/09/2025</div>
+        </div>
+
+        <div class="face">
+          <img src="face.jpg" alt="Sample profile photo">
+        </div>
+      </div>
+      </a>
+      
+
+
+      <div class="document-card license">
+        <div class="top"><img src="licence.png" alt="licence"></div>
+        <div class="bottom">
+          <div class="doc-number-licence">--------</div>
+          <div class="doc-date">Ισχύς μέχρι: --/--/----</div>
+        </div>
+        <div class="add-card">
+          <span>+</span>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+    <div class="dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+
+
+
+
+    <section class="personal-number">
+      <div>Προσωπικός Αριθμός</div>
+      <div class="eye"><img src="eye.png"></div>
+    </section>
+
+
+
+
+
+    <section>
+      <div class="section-title">
+        <div>My wallet</div>
+   
+
+  <a href="wallet.html" class="view-link">
+   
+ 
+        <div class="view">Προβολή <span class="arrow">›</span></div>
+         </a>
+      </div>
+
+
+
+
+
+      <div class="wallet-row">
+        <div class="wallet-item">
+          <div class="wallet-icon"><img src="wallet-icon.png"></div>
+          <div class="wallet-label">Εισιτήρια</div>
+        </div>
+
+        <div class="wallet-item">
+          <div class="placeholder"></div>
+        </div>
+
+        <div class="wallet-item">
+          <div class="placeholder"></div>
+        </div>
+
+        <div class="wallet-item">
+          <div class="placeholder"></div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <section class="mailbox">
+      <div class="section-title">
+        <div>Η θυρίδα μου</div>
+        <div class="view">Προβολή <span class="arrow">›</span></div>
+      </div>
+
+      <div class="scroll-row">
+        <div class="message-card">
+          <div>Αξιολογήστε<br>Υπηρεσίες της<br>Δημόσιας Διοίκησης</div>
+          <div class="date">24/06/2026, 12:09</div>
+        </div>
+
+        <div class="message-card">
+          <div>Αξιολογήστε<br>Υπηρεσίες της<br>Δημόσιας Διοίκησης</div>
+          <div class="date">12/06/2026, 17:48</div>
+        </div>
+
+        <div class="message-card">
+          <div>Αντίγραφο ψηφιακής<br>ταυτότητας - Copy of<br>Digital Police ID</div>
+          <div class="date">05/07/2026, 01:48</div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="services">
+      <div class="section-title">
+        <div>Επίκαιρες υπηρεσίες</div>
+        <div class="view">Όλες οι υπηρεσίες <span class="arrow">›</span></div>
+      </div>
+
+      <div class="scroll-row">
+        <div class="service-card">
+          1. Βεβαίωση<br>
+          Επιλεξιμότητας στη<br>
+          δράση «Ανακαίνιση<br>
+          Κατοικίας»
+        </div>
+
+        <div class="service-card">
+          2. Υπεύθυνη<br>
+          Δήλωση /<br>
+          Εξουσιοδότηση /<br>
+          Γνήσιο Υπογραφής
+        </div>
+
+        <div class="service-card">
+          3. Δημιουργία<br>
+          ηλεκτρονικής<br>
+          επισημείωσης της<br>
+          Χάγης (e-apostille)
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Πολιτική Προστασίας Προσωπικών Δεδομένων<br>
+      Έκδοση εφαρμογής : 3.2.1 (104)</div>
+    
+
+    <div class="floating">+</div>
+
+
+
+
+
+
+
+
+<div class="menu-overlay" id="menuOverlay" onclick="closeSideMenu()"></div>
+
+<aside class="side-menu" id="sideMenu">
+  <div class="profile-row">
+    <img src="face.jpg" alt="Profile">
+    <div>
+      <div>ΕΜΜΑΝΟΥΗΛ
+      </div>
+      <div>ΓΕΩΡΓΙΟΥ</div>
+    </div>
+  </div>
+
+  <div class="menu-buttons">
+    <button>Η θυρίδα μου</button>
+    <button>Το προφίλ μου</button>
+  </div>
+
+  <div class="menu-list">
+    <div>Αρχική <span><img src="slide-arrow.png" class="slide-link"></span></div>
+    <div>Όλες οι υπηρεσίες <span><img src="slide-arrow.png" class="slide-link"></span></div>
+    <div>Συχνές ερωτήσεις <span><img src="slide-link.png" class="slide-link"></span></div>
+    <div>Επικοινωνία <span><img src="slide-link.png" class="slide-link"></span></div>
+    <div>Επικοινωνία για τα εισιτήρια <span><img src="slide-link.png" class="slide-link"></span></div>
+  </div>
+
+  <div class="quick-links">
+    <div><img src="wallet-icon.png" class="iccon"> <strong>Εισιτήρια</strong></div>
+    <div><img src="slide-qr.png"><strong>Έλεγχος Εγγράφου</strong></div>
+    <div><img src="slide-18.png"> <strong>Επαλήθευση Ηλικίας</strong></div>
+  </div>
+
+  <div class="emergency"><img src="emergency.png" class="emer">
+    
+    <img src="exit.png" class="ex">
+  </div>
+</aside>
+
+
+
+
+<div class="project-overlay" id="projectOverlay"></div>
+
+<div class="project-panel" id="projectPanel">
+  <iframe src="" id="projectFrame"></iframe>
+</div>
+
+  </main>
+
+
+
+
+<script>
+  function openSideMenu() {
+    document.getElementById("sideMenu").classList.add("active");
+    document.getElementById("menuOverlay").classList.add("active");
+  }
+
+  function closeSideMenu() {
+    document.getElementById("sideMenu").classList.remove("active");
+    document.getElementById("menuOverlay").classList.remove("active");
+  }
+</script>
+
+
+
+
+<script>
+  const projectOverlay = document.getElementById("projectOverlay");
+  const projectPanel = document.getElementById("projectPanel");
+  const projectFrame = document.getElementById("projectFrame");
+
+  document.querySelectorAll(".open-project").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+
+      projectFrame.src = link.href;
+
+      projectOverlay.classList.add("active");
+      projectPanel.classList.add("active");
+    });
+  });
+
+  function closeProjectPanel() {
+    projectPanel.classList.remove("active");
+    projectOverlay.classList.remove("active");
+
+    setTimeout(function () {
+      projectFrame.src = "";
+    }, 350);
+  }
+
+  window.addEventListener("message", function (event) {
+    if (event.data === "close-project") {
+      closeProjectPanel();
+    }
+  });
+</script>
+
+</body>
+</html>

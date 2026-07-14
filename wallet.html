@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>My wallet</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      background: #073f7d;
+      font-family: "Roboto Condensed", Arial, sans-serif;
+      color: white;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone {
+      width: 390px;
+      min-height: 100vh;
+      background: #073f7d;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 40px;
+    }
+
+    .status-area {
+      height: 58px;
+    }
+
+    .wallet-header {
+      height: 80px;
+      display: grid;
+      grid-template-columns: 50px 1fr 50px;
+      align-items: center;
+      padding: 0 22px;
+    }
+
+    .close-link {
+      text-decoration: none;
+      color: white;
+    }
+
+    .close {
+      font-size: 48px;
+      font-weight: 200;
+      line-height: 1;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .wallet-list {
+      padding: 20px 24px 0;
+      display: grid;
+      gap: 30px;
+    }
+
+     .document-card {
+      min-width: 350px;
+      height: 174px;
+      border-radius: 14px;
+      overflow: hidden;
+      scroll-snap-align: center;
+      background: white;
+      color: #2b2b2b;
+      position: relative;
+      box-shadow: 0 7px 18px rgba(0,0,0,0.14);
+    }
+
+    .document-card .top img {
+      height: 91px; 
+    }
+
+    
+
+    .document-card .bottom {
+      height: 83px;
+      padding: 4px 16px;
+      background: white;
+    }
+
+    .doc-number {
+      font-family: "Roboto Condensed", Arial, sans-serif;
+      font-size: 29px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+    
+    .doc-number-licence {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      margin-bottom: 3px;
+    }
+
+    .doc-date {
+      color: #999;
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    .doc-date-pass {
+      color: #999;
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+      .doc-number-pass {
+      font-family: "Roboto Condensed", Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+
+    .face {
+      position: absolute;
+      right: 18px;
+      bottom: 20px;
+      width: 103px;
+      height: 103px;
+      border-radius: 10px;
+      background: #f6f6f6;
+      overflow: hidden;
+    }
+
+    .face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .add-card {
+      
+      position: absolute;
+      right: 18px;
+      bottom: 20px;
+      width: 104px;
+      height: 104px;
+      background: white;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .add-card span {
+      width: 58px;
+      height: 58px;
+      background: #10afe5;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 42px;
+      font-weight: 300;
+      line-height: 1;
+    }
+
+     
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      min-width: 350px;
+      scroll-snap-align: center;
+    }
+
+
+    @media (max-width: 430px) {
+      .phone {
+        width: 100vw;
+      }
+    }
+
+
+    .project-overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+
+  left: calc(50% - 195px);
+  width: 390px;
+
+  background: rgba(0, 0, 0, 0.25);
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease;
+
+  z-index: 12000;
+}
+
+.project-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.project-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+
+  left: calc(50% - 195px);
+  width: 390px;
+
+  background: #073f7c;
+
+  transform: translateX(100%);
+  transition: transform 0.35s ease;
+
+  z-index: 13000;
+  overflow: hidden;
+}
+
+.project-panel.active {
+  transform: translateX(0);
+}
+
+.project-panel iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+@media (max-width: 430px) {
+  .project-overlay {
+    left: 0;
+    width: 100vw;
+  }
+
+  .project-panel {
+    left: 0;
+    width: 100vw;
+    top: 0;
+  }
+}
+  </style>
+</head>
+
+<body>
+  <main class="phone">
+
+    <div class="status-area"></div>
+
+    <header class="wallet-header">
+      <a href="index.html" class="close-link">
+        <div class="close">×</div>
+      </a>
+
+      <div class="title">My wallet</div>
+
+      <div></div>
+    </header>
+
+    <section class="wallet-list">
+
+
+      <a href="project-2.html" class="card-link open-project">
+      <div class="document-card">
+        <div class="top">
+          <img src="top.png">
+        </div>
+
+        <div class="bottom">
+          <div class="doc-number">A02576456</div>
+          <div class="doc-date">Ημ. Έκδοσης: 13/09/2025</div>
+        </div>
+
+        <div class="face">
+          <img src="face.jpg" alt="Sample profile photo">
+        </div>
+      </div>
+    </a>
+
+      <div class="document-card license">
+        <div class="top"><img src="licence.png" alt="licence"></div>
+        <div class="bottom">
+          <div class="doc-number-licence">--------</div>
+          <div class="doc-date">Ισχύς μέχρι: --/--/----</div>
+        </div>
+        <div class="add-card">
+          <span>+</span>
+        </div>
+      </div>
+
+      <a href="project-3.html" class="card-link open-project">
+      <div class="document-card">
+        <div class="top">
+          <img src="acad.png">
+        </div>
+
+        <div class="bottom">
+          <div class="doc-number-pass">248556882016</div>
+          <div class="doc-date-pass">Ισχύς ειδικού εισιτηρίου μέχρι: 31/08/2031</div>
+        </div>
+
+        <div class="face">
+          <img src="facepass.jpg" alt="Sample profile photo">
+        </div>
+      </div>
+      </a>
+
+    </section>
+
+    <div class="project-overlay" id="projectOverlay"></div>
+
+<div class="project-panel" id="projectPanel">
+  <iframe src="" id="projectFrame"></iframe>
+</div>
+
+
+  </main>
+
+<script>
+  const projectOverlay = document.getElementById("projectOverlay");
+  const projectPanel = document.getElementById("projectPanel");
+  const projectFrame = document.getElementById("projectFrame");
+
+  document.querySelectorAll(".open-project").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+
+      projectFrame.src = link.href;
+
+      projectOverlay.classList.add("active");
+      projectPanel.classList.add("active");
+    });
+  });
+
+  function closeProjectPanel() {
+    projectPanel.classList.remove("active");
+    projectOverlay.classList.remove("active");
+
+    setTimeout(function () {
+      projectFrame.src = "";
+    }, 350);
+  }
+
+  window.addEventListener("message", function (event) {
+    if (event.data === "close-project") {
+      closeProjectPanel();
+    }
+  });
+</script>  
+
+
+
+
+
+</body>
+</html>
